@@ -1,0 +1,264 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+
+<div class="card-app">
+
+<h1 class="mb-4">
+    💊 Agregar Medicamento
+</h1>
+
+
+<form method="post">
+
+
+<div class="mb-3">
+<label class="form-label">
+    Nombre del medicamento
+</label>
+
+<input name="Nombre"
+       class="form-control"
+       placeholder="Ej: Paracetamol"/>
+</div>
+
+
+
+<div class="mb-3">
+<label class="form-label">
+    Descripción
+</label>
+
+<textarea name="Descripcion"
+          class="form-control"
+          rows="3"
+          placeholder="Para qué sirve el medicamento"></textarea>
+
+</div>
+
+
+
+
+
+<div class="mb-3">
+<label class="form-label">
+    📦 Presentación
+</label>
+
+<input name="Presentacion"
+       class="form-control"
+       placeholder="Ej: Jarabe 120mg/5ml, tabletas 500mg"/>
+
+</div>
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    👨 Dosis adultos
+</label>
+
+<input name="Dosis"
+       class="form-control"
+       placeholder="Ej: 500mg cada 8 horas"/>
+
+</div>
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    👶 Dosis niños
+</label>
+
+
+<textarea name="DosisNinos"
+          class="form-control"
+          rows="3"
+          placeholder="Ej: Según peso del niño"></textarea>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    🕒 Frecuencia
+</label>
+
+
+<input name="Frecuencia"
+       class="form-control"
+       placeholder="Ej: Cada 8 horas"/>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    📖 Indicaciones
+</label>
+
+
+<textarea name="Indicaciones"
+          class="form-control"></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    ⚠️ Contraindicaciones
+</label>
+
+
+<textarea name="Contraindicaciones"
+          class="form-control"></textarea>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    📌 Máximo diario
+</label>
+
+
+<input name="MaximoDiario"
+       class="form-control"
+       placeholder="Ej: Máximo 4 dosis al día"/>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    🧪 Efectos secundarios
+</label>
+
+
+<textarea name="Efectos"
+          class="form-control"></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    🏭 Laboratorio
+</label>
+
+
+<input name="Laboratorio"
+       class="form-control"/>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="form-check mb-4">
+
+<input class="form-check-input"
+       type="checkbox"
+       name="RequiereReceta"
+       value="true">
+
+
+<label class="form-check-label">
+
+    Requiere receta médica
+
+</label>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+    Imagen URL
+</label>
+
+
+<input name="ImagenUrl"
+       class="form-control"
+       placeholder="https://..." />
+
+
+</div>
+
+
+
+
+
+
+<button class="btn btn-success w-100">
+
+💾 Guardar medicamento
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+</div>

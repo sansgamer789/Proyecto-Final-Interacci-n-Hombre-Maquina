@@ -1,0 +1,150 @@
+@model MediTwin.Models.Usuario
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card-app">
+
+    <div class="text-center">
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+        <h2 class="text-primary mt-3">
+            Mi Perfil Médico
+        </h2>
+
+        <p class="text-muted">
+            Información personal y tratamiento actual
+        </p>
+
+        <!-- BOTÓN EDITAR -->
+<a href="/Perfil/Editar" class="btn btn-primary">
+    ✏️ Editar Perfil
+</a>
+
+    </div>
+
+    <hr>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+
+            <div class="stat-card">
+
+                <h5 class="text-primary">
+                    📋 Datos personales
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Nombre:</strong>
+                    @Model.Nombre
+                </p>
+
+                <p>
+                    <strong>Edad:</strong>
+                    @Model.Edad años
+                </p>
+
+                <p>
+                    <strong>Peso:</strong>
+                    @Model.Peso kg
+                </p>
+
+                <p>
+                    <strong>Tipo:</strong>
+                    @Model.TipoPaciente
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="stat-card">
+
+                <h5 class="text-success">
+                    🩺 Información médica
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Diagnóstico:</strong>
+                </p>
+
+                <p class="text-muted">
+                    @(string.IsNullOrWhiteSpace(Model.Diagnostico) ? "No registrado" : Model.Diagnostico)
+                </p>
+
+                <p>
+                    <strong>Observaciones:</strong>
+                </p>
+
+                <p class="text-muted">
+                    @(string.IsNullOrWhiteSpace(Model.Observaciones) ? "No registradas" : Model.Observaciones)
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card-app">
+
+        <h4 class="text-success">
+            💊 Medicamentos asignados
+        </h4>
+
+        <hr>
+
+        @if (Model.Medicamentos != null && Model.Medicamentos.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Medicamento</th>
+                            <th>Dosis</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    @foreach (var med in Model.Medicamentos)
+                    {
+                        <tr>
+                            <td>💊 @med.Nombre</td>
+                            <td>@med.Dosis</td>
+                            <td>@med.Frecuencia</td>
+                        </tr>
+                    }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info rounded-4">
+                No tiene medicamentos registrados.
+            </div>
+        }
+
+    </div>
+
+</div>

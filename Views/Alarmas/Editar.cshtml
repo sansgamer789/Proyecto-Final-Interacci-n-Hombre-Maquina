@@ -1,0 +1,112 @@
+@model MediTwin.Models.Alarma
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editar alarma";
+}
+
+<div class="container">
+
+    <div class="card-app">
+
+        <h2 class="mb-4 text-primary">
+            ✏️ Editar alarma
+        </h2>
+
+        <form method="post" action="/Alarmas/Editar">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="Id"
+                   value="@Model.Id" />
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Medicamento
+                </label>
+
+                <select class="form-select" name="MedicamentoId">
+
+                    @foreach (var med in ViewBag.Medicamentos)
+                    {
+                        if (med.Id == Model.MedicamentoId)
+                        {
+                            <option value="@med.Id" selected>
+                                @med.Nombre
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@med.Id">
+                                @med.Nombre
+                            </option>
+                        }
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Hora de inicio
+                </label>
+
+                <input type="datetime-local"
+                       class="form-control"
+                       name="HoraInicio"
+                       value="@Model.HoraInicio.ToString("yyyy-MM-ddTHH:mm")" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Cada cuántas horas
+                </label>
+
+                <input type="number"
+                       class="form-control"
+                       name="IntervaloHoras"
+                       min="1"
+                       max="24"
+                       value="@Model.IntervaloHoras" />
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                @if (Model.Sonido)
+                {
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="Sonido"
+                           value="true"
+                           checked />
+                }
+                else
+                {
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="Sonido"
+                           value="true" />
+                }
+
+                <label class="form-check-label">
+                    Activar sonido
+                </label>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                💾 Guardar cambios
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

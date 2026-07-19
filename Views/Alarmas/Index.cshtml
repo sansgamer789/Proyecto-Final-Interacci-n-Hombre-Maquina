@@ -1,0 +1,341 @@
+@model List<MediTwin.Models.Alarma>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Alarmas";
+}
+
+<div class="container">
+
+    <div class="card-app mb-4">
+
+        <h2 class="mb-4">
+            ⏰ Nueva alarma
+        </h2>
+
+        <form method="post" action="/Alarmas/Crear">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Medicamento
+                </label>
+
+                <select class="form-select"
+                        name="MedicamentoId">
+
+                    @foreach(var med in ViewBag.Medicamentos)
+                    {
+                        <option value="@med.Id">
+                            @med.Nombre
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Hora de inicio
+                </label>
+
+                <input type="datetime-local"
+                       class="form-control"
+                       name="HoraInicio"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Intervalo (horas)
+                </label>
+
+                <input type="number"
+                       class="form-control"
+                       value="8"
+                       min="1"
+                       max="24"
+                       name="IntervaloHoras">
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input class="form-check-input"
+                       type="checkbox"
+                       checked
+                       name="Sonido">
+
+                <label class="form-check-label">
+
+                    Activar sonido
+
+                </label>
+
+            </div>
+
+            <button class="btn btn-primary w-100">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Guardar alarma
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <h3 class="mb-4">
+
+        🔔 Alarmas registradas
+
+    </h3>
+
+    <div class="row">
+
+        @foreach(var alarma in Model)
+        {
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card-app">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <h4>
+
+                                💊 @alarma.Medicamento?.Nombre
+
+                            </h4>
+
+                            <span class="badge bg-primary">
+
+                                Cada @alarma.IntervaloHoras horas
+
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            @if(alarma.Activa)
+                            {
+                                <span class="badge bg-success">
+
+                                    Activa
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+
+                                    Inactiva
+
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>🕒 Inicio:</strong>
+
+                        @alarma.HoraInicio.ToString("dd/MM/yyyy HH:mm")
+
+                    </p>
+
+                    <p>
+
+                        <strong>⏰ Próxima toma:</strong>
+
+                        @alarma.ProximaToma.ToString("dd/MM/yyyy HH:mm")
+
+                    </p>
+
+                    <p>
+
+                        <strong>📋 Estado:</strong>
+
+                        @alarma.Estado
+
+                    </p>
+
+                 <div class="row mt-4">
+
+
+    <!-- TOMADO -->
+
+    <div class="col-6 mb-2">
+
+        <button
+            class="btn btn-success w-100 btnTomado"
+            data-id="@alarma.Id">
+
+            ✅ Tomado
+
+        </button>
+
+    </div>
+
+
+
+    <!-- POSPONER -->
+
+    <div class="col-6 mb-2">
+
+        <button
+            class="btn btn-warning w-100 btnPosponer"
+            data-id="@alarma.Id">
+
+            ⏰ Posponer
+
+        </button>
+
+    </div>
+
+
+
+
+    <!-- EDITAR -->
+
+    <div class="col-6 mb-2">
+
+        <a href="/Alarmas/Editar/@alarma.Id"
+           class="btn btn-primary w-100">
+
+            ✏️ Editar
+
+        </a>
+
+    </div>
+
+
+
+
+
+    <!-- ACTIVAR / DESACTIVAR -->
+
+    <div class="col-6 mb-2">
+
+        <form method="post"
+              action="/Alarmas/CambiarEstado">
+
+
+            <input type="hidden"
+                   name="id"
+                   value="@alarma.Id">
+
+
+            @if(alarma.Activa)
+            {
+
+                <button class="btn btn-secondary w-100">
+
+                    ⏸ Apagar
+
+                </button>
+
+            }
+            else
+            {
+
+                <button class="btn btn-success w-100">
+
+                    ▶ Activar
+
+                </button>
+
+            }
+
+
+        </form>
+
+    </div>
+
+
+
+
+
+    <!-- ELIMINAR -->
+
+    <div class="col-12">
+
+        <form method="post"
+              action="/Alarmas/Eliminar">
+
+
+            <input type="hidden"
+                   name="id"
+                   value="@alarma.Id"/>
+
+
+            <button class="btn btn-danger w-100">
+
+                🗑 Eliminar alarma
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+</div>   
+                </div>
+
+            </div>
+
+        }
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+<script>
+
+document.querySelectorAll(".btnTomado").forEach(btn=>{
+
+    btn.onclick=async()=>{
+
+        await fetch("/Alarmas/Tomado?id="+btn.dataset.id,{
+            method:"POST"
+        });
+
+        location.reload();
+
+    };
+
+});
+
+document.querySelectorAll(".btnPosponer").forEach(btn=>{
+
+    btn.onclick=async()=>{
+
+        await fetch("/Alarmas/Posponer?id="+btn.dataset.id,{
+            method:"POST"
+        });
+
+        window.location.reload();
+
+    };
+
+});
+
+</script>
+
+}

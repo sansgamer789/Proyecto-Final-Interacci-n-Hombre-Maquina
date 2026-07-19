@@ -1,0 +1,390 @@
+@model List<MediTwin.Models.Medicamento>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Medicamentos";
+}
+
+
+<div class="container">
+
+
+<h2 class="mb-4">
+    💊 Mis Medicamentos
+</h2>
+
+
+
+<div class="row g-4 justify-content-center">
+
+
+@foreach(var item in Model)
+{
+
+<div class="col-xl-4 col-lg-5 col-md-6 col-sm-12">
+
+
+
+<div class="card-app medicine-card">
+
+
+
+<!-- IMAGEN MEDICAMENTO -->
+
+@if(!string.IsNullOrEmpty(item.ImagenUrl))
+{
+
+    <img src="@item.ImagenUrl"
+         class="medicine-image"
+         alt="@item.Nombre" />
+
+}
+else
+{
+
+    <div class="medicine-placeholder">
+        💊
+    </div>
+
+}
+
+
+
+
+
+<h3 class="text-primary mt-3">
+
+💊 @item.Nombre
+
+</h3>
+
+
+
+<p>
+
+@(item.Descripcion ?? "Sin descripción")
+
+</p>
+
+
+
+<hr>
+
+
+
+
+<div class="row">
+
+
+<div class="col-6">
+
+<strong>
+👨 Adultos
+</strong>
+
+<p>
+@(item.Dosis ?? "No registrada")
+</p>
+
+</div>
+
+
+
+
+<div class="col-6">
+
+<strong>
+👶 Niños
+</strong>
+
+<p>
+@(item.DosisNinos ?? "Consultar médico")
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+@if(item.RequiereReceta)
+{
+
+<div class="alert alert-warning">
+
+⚠️ Requiere receta médica
+
+</div>
+
+}
+else
+{
+
+<div class="alert alert-success">
+
+✅ Uso permitido
+
+</div>
+
+}
+
+
+
+
+
+<div class="row mt-3">
+
+
+<div class="col-6">
+
+<button class="btn btn-info text-white w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#modal@(item.Id)">
+
+📖 Información
+
+</button>
+
+</div>
+
+
+
+
+<div class="col-6">
+
+<a href="/Medicamentos/Editar/@item.Id"
+   class="btn btn-primary w-100">
+
+✏️ Editar
+
+</a>
+
+</div>
+
+
+
+
+<div class="col-12 mt-2">
+
+
+<form method="post"
+      action="/Medicamentos/Eliminar">
+
+
+<input type="hidden"
+       name="id"
+       value="@item.Id">
+
+
+
+<button class="btn btn-danger w-100"
+        onclick="return confirm('¿Eliminar medicamento?')">
+
+🗑 Eliminar
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="modal@(item.Id)"
+     tabindex="-1">
+
+
+<div class="modal-dialog modal-dialog-centered modal-lg">
+
+
+<div class="modal-content rounded-4">
+
+
+
+<div class="modal-header bg-primary text-white">
+
+
+<h5 class="modal-title">
+
+💊 @item.Nombre
+
+</h5>
+
+
+
+<button class="btn-close"
+        data-bs-dismiss="modal">
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="modal-body">
+
+
+
+@if(!string.IsNullOrEmpty(item.ImagenUrl))
+{
+
+<img src="@item.ImagenUrl"
+     class="medicine-modal-image mb-3" />
+
+}
+
+
+
+
+
+<p>
+
+<strong>📦 Presentación:</strong><br>
+
+@(item.Presentacion ?? "No registrada")
+
+</p>
+
+
+
+
+<p>
+
+<strong>🕒 Frecuencia:</strong><br>
+
+@(item.Frecuencia ?? "No registrada")
+
+</p>
+
+
+
+
+<p>
+
+<strong>📖 Indicaciones:</strong><br>
+
+@(item.Indicaciones ?? "No registradas")
+
+</p>
+
+
+
+
+<p>
+
+<strong>⚠️ Contraindicaciones:</strong><br>
+
+@(item.Contraindicaciones ?? "No registradas")
+
+</p>
+
+
+
+
+<p>
+
+<strong>📌 Máximo diario:</strong><br>
+
+@(item.MaximoDiario ?? "No registrado")
+
+</p>
+
+
+
+
+<p>
+
+<strong>🧪 Efectos secundarios:</strong><br>
+
+@(item.Efectos ?? "No registrados")
+
+</p>
+
+
+
+
+<p>
+
+<strong>🏭 Laboratorio:</strong><br>
+
+@(item.Laboratorio ?? "No registrado")
+
+</p>
+
+
+
+
+</div>
+
+
+
+
+<div class="modal-footer">
+
+
+<button class="btn btn-secondary"
+        data-bs-dismiss="modal">
+
+Cerrar
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+}
+
+
+
+</div>
+
+
+
+
+
+<a href="/Medicamentos/Crear"
+   class="btn btn-success w-100 mt-4 mb-3">
+
+➕ Agregar Medicamento
+
+</a>
+
+
+
+</div>

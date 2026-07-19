@@ -1,0 +1,90 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container mt-5">
+
+
+<div class="card-app">
+
+
+<h2 class="text-center mb-4">
+    🔐 Iniciar Sesión
+</h2>
+
+
+@if(ViewBag.Error != null)
+{
+    <div class="alert alert-danger text-center">
+        @ViewBag.Error
+    </div>
+}
+
+
+
+<form method="post">
+
+
+<div class="mb-3">
+
+<label>
+Correo
+</label>
+
+<input 
+    name="correo"
+    type="email"
+    class="form-control"
+    placeholder="correo@ejemplo.com"
+    required />
+
+</div>
+
+
+
+
+<div class="mb-3">
+
+<label>
+Contraseña
+</label>
+
+<input 
+    name="contrasena"
+    type="password"
+    class="form-control"
+    placeholder="Contraseña"
+    required />
+
+</div>
+
+
+
+<button class="btn btn-primary w-100">
+
+Ingresar
+
+</button>
+
+
+</form>
+
+
+
+<div class="text-center mt-3">
+
+<a href="/Usuarios/Registro">
+
+Crear cuenta nueva
+
+</a>
+
+</div>
+
+
+
+</div>
+
+
+</div>

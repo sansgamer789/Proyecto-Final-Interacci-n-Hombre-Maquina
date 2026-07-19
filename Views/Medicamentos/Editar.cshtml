@@ -1,0 +1,333 @@
+@model MediTwin.Models.Medicamento
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editar Medicamento";
+}
+
+
+<div class="container">
+
+
+<div class="card-app">
+
+
+<h2 class="mb-4">
+
+✏️ Editar Medicamento
+
+</h2>
+
+
+
+
+<form method="post"
+      action="/Medicamentos/Editar">
+
+
+
+<input type="hidden"
+       name="Id"
+       value="@Model.Id">
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Nombre
+</label>
+
+
+<input class="form-control"
+       name="Nombre"
+       value="@Model.Nombre">
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Descripción
+</label>
+
+
+<textarea class="form-control"
+          name="Descripcion">@Model.Descripcion</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+📦 Presentación
+</label>
+
+
+<input class="form-control"
+       name="Presentacion"
+       value="@Model.Presentacion">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+👨 Dosis adultos
+</label>
+
+
+<input class="form-control"
+       name="Dosis"
+       value="@Model.Dosis">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+👶 Dosis niños
+</label>
+
+
+<textarea class="form-control"
+          name="DosisNinos">@Model.DosisNinos</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+🕒 Frecuencia
+</label>
+
+
+<input class="form-control"
+       name="Frecuencia"
+       value="@Model.Frecuencia">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+📖 Indicaciones
+</label>
+
+
+<textarea class="form-control"
+          name="Indicaciones">@Model.Indicaciones</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+⚠️ Contraindicaciones
+</label>
+
+
+<textarea class="form-control"
+          name="Contraindicaciones">@Model.Contraindicaciones</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+📌 Máximo diario
+</label>
+
+
+<input class="form-control"
+       name="MaximoDiario"
+       value="@Model.MaximoDiario">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+🧪 Efectos secundarios
+</label>
+
+
+<textarea class="form-control"
+          name="Efectos">@Model.Efectos</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+🏭 Laboratorio
+</label>
+
+
+<input class="form-control"
+       name="Laboratorio"
+       value="@Model.Laboratorio">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="form-check mb-3">
+
+
+<input class="form-check-input"
+       type="checkbox"
+       name="RequiereReceta"
+       value="true"
+       @(Model.RequiereReceta ? "checked" : "")>
+
+
+<label class="form-check-label">
+
+Requiere receta médica
+
+</label>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Imagen URL
+</label>
+
+
+<input class="form-control"
+       name="ImagenUrl"
+       value="@Model.ImagenUrl">
+
+
+</div>
+
+
+
+
+
+
+
+<button class="btn btn-primary w-100">
+
+💾 Guardar cambios
+
+</button>
+
+
+
+
+
+<a href="/Medicamentos"
+   class="btn btn-secondary w-100 mt-2">
+
+⬅️ Volver
+
+</a>
+
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>

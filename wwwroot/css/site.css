@@ -1,0 +1,801 @@
+:root{
+
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --success:#10b981;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+    --bg:#eef6ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#64748b;
+
+}
+
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+
+
+body{
+
+    background:linear-gradient(180deg,#eef6ff,#ffffff);
+
+    font-family:'Segoe UI',Tahoma,sans-serif;
+
+    color:var(--text);
+
+    padding-bottom:75px;
+
+}
+
+
+
+/* ==========================
+        TOPBAR
+========================== */
+
+
+.topbar{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8,
+        #0ea5e9
+    );
+
+    color:white;
+
+    padding:30px;
+
+    border-bottom-left-radius:30px;
+
+    border-bottom-right-radius:30px;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+
+
+.app-title{
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+
+
+.subtitle{
+
+    opacity:.9;
+
+    margin-top:5px;
+
+}
+
+
+
+/* ==========================
+        CONTENEDOR APP
+========================== */
+
+.container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:20px;
+
+    padding-bottom:20px;
+
+}
+
+
+
+
+/* ==========================
+        TARJETAS
+========================== */
+
+
+.card-app{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    border:none;
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,.06);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.3s;
+
+}
+
+
+
+.card-app::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:6px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #10b981
+    );
+
+}
+
+
+
+.card-app:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.12);
+
+}
+
+
+
+/* ==========================
+        PERFIL
+========================== */
+
+
+.profile-icon{
+
+    font-size:80px;
+
+    color:#2563eb;
+
+}
+
+
+
+/* ==========================
+        ESTADISTICAS
+========================== */
+
+
+.stat-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+.stat-card.primary::before,
+.stat-card.warning::before,
+.stat-card.success::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:6px;
+
+}
+
+
+
+.stat-card.primary::before{
+
+    background:#2563eb;
+
+}
+
+
+.stat-card.warning::before{
+
+    background:#f59e0b;
+
+}
+
+
+.stat-card.success::before{
+
+    background:#10b981;
+
+}
+
+
+
+.stat-icon{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    color:white;
+
+    font-size:34px;
+
+}
+
+
+
+.icon-primary{
+
+    background:#2563eb;
+
+}
+
+
+.icon-warning{
+
+    background:#f59e0b;
+
+}
+
+
+.icon-success{
+
+    background:#10b981;
+
+}
+
+
+
+.stat-number{
+
+    font-size:40px;
+
+    font-weight:700;
+
+    margin-top:20px;
+
+}
+
+
+
+.stat-title{
+
+    color:#64748b;
+
+}
+
+
+
+/* ==========================
+        BOTONES
+========================== */
+
+
+.btn{
+
+    border-radius:15px!important;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* ==========================
+        PROGRESS
+========================== */
+
+
+.progress{
+
+    height:18px;
+
+    border-radius:30px;
+
+    background:#dbeafe;
+
+}
+
+
+.progress-bar{
+
+    background:
+    linear-gradient(
+        90deg,
+        #10b981,
+        #34d399
+    );
+
+}
+
+
+
+/* ==========================
+        ALERTAS
+========================== */
+
+
+.alert-modern{
+
+    background:#fff5f5;
+
+    border-left:6px solid #ef4444;
+
+    border-radius:18px;
+
+}
+
+
+
+/* ==========================
+        MENU INFERIOR APP
+========================== */
+
+
+.bottom-nav{
+
+    position:fixed;
+
+    bottom:0;
+
+    left:0;
+
+    width:100%;
+
+    height:75px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    padding:10px 5px;
+
+    box-shadow:
+    0 -10px 30px rgba(0,0,0,.12);
+
+    border-top-left-radius:25px;
+
+    border-top-right-radius:25px;
+
+    z-index:9999;
+
+}
+
+
+
+.bottom-nav a{
+
+    color:#64748b;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    font-size:12px;
+
+    transition:.3s;
+
+}
+
+
+
+.bottom-nav a:hover{
+
+    color:#2563eb;
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.bottom-nav i{
+
+    display:block;
+
+    font-size:24px;
+
+    margin-bottom:3px;
+
+}
+
+
+
+/* ==========================
+        BOTON SOS
+========================== */
+
+
+.sos-btn{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:95px;
+
+    width:75px;
+
+    height:75px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#dc2626;
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 10px 30px rgba(220,38,38,.5);
+
+    z-index:1000;
+
+}
+
+
+
+.sos-btn:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+/* ==========================
+        LOGIN / REGISTRO
+========================== */
+
+
+.auth-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #60a5fa
+    );
+
+    padding:30px;
+
+}
+
+
+
+.auth-card{
+
+    width:100%;
+
+    max-width:430px;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.20);
+
+}
+
+
+
+.auth-logo{
+
+    font-size:70px;
+
+    text-align:center;
+
+}
+
+
+
+.auth-title{
+
+    text-align:center;
+
+    color:#1e3a8a;
+
+    font-weight:700;
+
+}
+
+
+
+.auth-subtitle{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.auth-card .form-control{
+
+    height:50px;
+
+    border-radius:15px;
+
+}
+
+
+
+.auth-card .btn{
+
+    height:50px;
+
+}
+
+
+
+.auth-link{
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+
+
+/* ==========================
+        ANIMACIONES
+========================== */
+
+
+@keyframes subir{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.card-app,
+.stat-card,
+.auth-card{
+
+    animation:subir .45s ease;
+
+}
+
+
+
+/* ==========================
+        TITULOS
+========================== */
+
+
+h1,h2,h3,h4,h5{
+
+    font-weight:700;
+
+}
+
+
+
+a{
+
+    text-decoration:none;
+
+}
+
+
+
+/* ==========================
+        SCROLL
+========================== */
+
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:#eef2ff;
+
+}
+/* ==========================
+      TARJETAS MEDICAMENTOS
+========================== */
+
+.medicine-card{
+
+    min-height:520px;
+
+    overflow:visible;
+
+}
+.medicine-card .btn{
+
+    position:relative;
+
+    z-index:5;
+
+}
+.medicine-image{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:contain;
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    display:block;
+
+    margin:auto;
+
+}
+
+
+
+/* caja cuando no existe imagen */
+
+.medicine-placeholder{
+
+    width:100%;
+
+    height:260px;
+
+    border-radius:20px;
+
+    background:#dbeafe;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:80px;
+
+}
+
+
+
+/* imagen dentro del modal */
+
+.medicine-modal-image{
+
+    width:100%;
+
+    height:350px;
+
+    object-fit:contain;
+
+    background:white;
+
+    border-radius:20px;
+
+}

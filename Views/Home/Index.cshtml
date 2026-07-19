@@ -1,0 +1,434 @@
+@model MediTwin.Models.ViewModels.DashboardViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container">
+
+
+    <!-- CABECERA -->
+
+    <div class="card-app mb-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <small class="text-muted">
+                    👋 Bienvenido nuevamente
+                </small>
+
+
+                <h2 class="mt-2 fw-bold">
+                    @Model.NombreUsuario
+                </h2>
+
+
+                <p class="text-secondary mb-0">
+                    Tu salud comienza con un buen seguimiento.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="col-md-4 text-end">
+
+                <i class="bi bi-heart-pulse-fill text-danger"
+                   style="font-size:65px"></i>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- ESTADISTICAS -->
+
+
+    <div class="row g-4">
+
+
+        <div class="col-lg-4">
+
+
+            <div class="stat-card primary">
+
+
+                <div class="stat-icon icon-primary">
+
+                    <i class="bi bi-capsule"></i>
+
+                </div>
+
+
+
+                <div class="stat-number">
+
+                    @Model.TotalMedicamentos
+
+                </div>
+
+
+
+                <div class="stat-title">
+
+                    Medicamentos registrados
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="col-lg-4">
+
+
+            <div class="stat-card warning">
+
+
+                <div class="stat-icon icon-warning">
+
+                    <i class="bi bi-alarm"></i>
+
+                </div>
+
+
+
+                <div class="stat-number">
+
+                    @Model.TotalAlarmas
+
+                </div>
+
+
+
+                <div class="stat-title">
+
+                    Alarmas activas
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="col-lg-4">
+
+
+            <div class="stat-card success">
+
+
+                <div class="stat-icon icon-success">
+
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+
+                </div>
+
+
+
+                <div class="stat-number">
+
+                    @Model.MedicamentosTomadosHoy
+
+                </div>
+
+
+
+                <div class="stat-title">
+
+                    Medicamentos tomados hoy
+
+                </div>
+
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- PROXIMA TOMA -->
+
+
+    <div class="card-app mt-4">
+
+
+        <div class="row align-items-center">
+
+
+            <div class="col-md-8">
+
+
+                <small class="text-muted">
+
+                    Próximo medicamento
+
+                </small>
+
+
+
+                <h2 class="fw-bold mt-2">
+
+                    💊 @Model.ProximoMedicamento
+
+                </h2>
+
+
+
+                <h5 class="text-primary">
+
+
+                    <i class="bi bi-clock"></i>
+
+
+                    @Model.HoraProximaToma
+
+
+                </h5>
+
+
+            </div>
+
+
+
+
+            <div class="col-md-4 text-center">
+
+
+                <div class="icon-circle mx-auto">
+
+
+                    <i class="bi bi-alarm-fill text-primary"></i>
+
+
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <hr>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- PROGRESO -->
+
+
+    <div class="card-app mt-4">
+
+
+        <div class="d-flex justify-content-between">
+
+
+            <h4>
+
+                📊 Cumplimiento del día
+
+            </h4>
+
+
+
+            <strong class="text-success">
+
+                @Model.ProgresoDia%
+
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="progress mt-3">
+
+
+            <div class="progress-bar"
+                 role="progressbar"
+                 style="width:@Model.ProgresoDia%">
+            </div>
+
+
+        </div>
+
+
+
+        <div class="mt-3 text-secondary">
+
+            Continúa registrando tus medicamentos para mantener un buen seguimiento.
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- CONSEJO -->
+
+
+    <div class="card-app mt-4">
+
+
+        <h4>
+
+            ❤️ Consejo de salud
+
+        </h4>
+
+
+
+        <div class="mt-4 text-center">
+
+
+            <i class="bi bi-lightbulb-fill text-warning"
+               style="font-size:50px;">
+            </i>
+
+
+
+            <p id="tipText"
+               class="fs-5 mt-3 mb-0">
+            </p>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+@section Scripts
+{
+
+<script>
+
+
+const tips = [
+
+"💧 Bebe suficiente agua durante el día.",
+
+"🥗 Una alimentación balanceada ayuda a cuidar tu salud.",
+
+"🚶 Mantener actividad física mejora tu bienestar.",
+
+"😴 Dormir bien fortalece tu recuperación.",
+
+"💊 Recuerda seguir correctamente tus tratamientos."
+
+];
+
+
+
+let indice = 0;
+
+
+
+function cambiarConsejo()
+{
+
+    const elemento =
+        document.getElementById("tipText");
+
+
+    if(elemento)
+    {
+
+        elemento.innerHTML =
+            tips[indice];
+
+
+        indice++;
+
+
+        if(indice >= tips.length)
+        {
+            indice = 0;
+        }
+
+    }
+
+}
+
+
+
+
+cambiarConsejo();
+
+
+
+setInterval(
+    cambiarConsejo,
+    5000
+);
+
+
+
+</script>
+
+
+}

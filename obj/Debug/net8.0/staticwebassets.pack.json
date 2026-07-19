@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Usuario\\Videos\\MediTwin\\MediTwin\\wwwroot\\audio\\alarm.mp3",
+      "PackagePath": "staticwebassets\\audio\\alarm.mp3"
+    },
+    {
+      "Id": "C:\\Users\\Usuario\\Videos\\MediTwin\\MediTwin\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Usuario\\Videos\\MediTwin\\MediTwin\\wwwroot\\js\\alarmas.js",
+      "PackagePath": "staticwebassets\\js\\alarmas.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MediTwin.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.MediTwin.props",
+      "PackagePath": "build\\MediTwin.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MediTwin.props",
+      "PackagePath": "buildMultiTargeting\\MediTwin.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.MediTwin.props",
+      "PackagePath": "buildTransitive\\MediTwin.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
